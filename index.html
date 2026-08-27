@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow AI & YT Create Director UI</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --card: #151e32;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #2d3a54;
+            --code-bg: #060911;
+            --success: #10b981;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding: 1.5rem 1rem; display: flex; justify-content: center; }
+        .container { max-width: 850px; width: 100%; background: var(--card); padding: 2rem; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        header { text-align: center; margin-bottom: 1.5rem; }
+        header h1 { font-size: 1.6rem; color: #818cf8; margin-bottom: 0.4rem; }
+        header p { color: var(--muted); font-size: 0.9rem; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+        .full-width { grid-column: 1 / -1; }
+        label { font-size: 0.8rem; font-weight: 600; color: #cbd5e1; text-transform: uppercase; margin-bottom: 0.3rem; display: block; }
+        select, input[type="text"] { width: 100%; padding: 0.75rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 0.9rem; outline: none; }
+        select:focus, input:focus { border-color: var(--accent); }
+        .btn-gen { width: 100%; padding: 0.9rem; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .btn-gen:hover { background: var(--accent-hover); }
+        .output-box { margin-top: 1.5rem; display: none; }
+        .output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+        .btn-copy { padding: 0.4rem 0.8rem; background: #334155; color: #fff; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+        .btn-copy.copied { background: var(--success); }
+        textarea { width: 100%; height: 420px; padding: 1rem; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; color: #38bdf8; font-family: monospace; font-size: 0.85rem; line-height: 1.5; outline: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎬 Flow AI + YT Create Master UI</h1>
+        <p>Flow AI Image & Video Prompts များနှင့် YouTube Create စနစ်တကျ ထုတ်ယူရန်</p>
+    </header>
+
+    <form id="directorForm">
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label>Story Concept (ဇာတ်လမ်းအကျဉ်း)</label>
+                <input type="text" id="storyConcept" placeholder="ဥပမာ- ရှေးဟောင်းဘုရားကျောင်းထဲက လျှို့ဝှက်ဆန်းကြယ် တံခါးတစ်ချပ်...">
+            </div>
+
+            <div class="form-group">
+                <label>1. Visual Style</label>
+                <select id="artStyle">
+                    <option value="High-End Cel-Shaded Anime Style, Shinkai Sky Aesthetic">Japanese Anime (Anime Style)</option>
+                    <option value="Photorealistic Cinematic Film Grain, 8k Resolution">Realistic Cinema (လက်တွေ့ရုပ်ရှင်)</option>
+                    <option value="3D Stylized Feature Film Render, Soft Volumetric">Cute 3D Animation (3D ကာတွန်း)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>2. Aspect Ratio (အရွယ်အစား)</label>
+                <select id="aspectRatio">
+                    <option value="--ar 9:16">9:16 (TikTok / YouTube Shorts)</option>
+                    <option value="--ar 16:9">16:9 (YouTube Landscape)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>3. Genre & Tone</label>
+                <select id="genre">
+                    <option value="Suspense & Urban Mystery">Suspense & Mystery (လျှို့ဝှက်ဆန်းကြယ်)</option>
+                    <option value="Emotional Drama & Slice of Life">Emotional Drama (ဒရာမာ)</option>
+                    <option value="Comedy & Funny Twist">Comedy (ဟာသ)</option>
+                    <option value="Supernatural Fantasy">Fantasy (စိတ်ကူးယဉ်)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>4. Duration & Scenes</label>
+                <select id="duration">
+                    <option value="6">1 Minute (6 Scenes x 10s)</option>
+                    <option value="3">30 Seconds (3 Scenes x 10s)</option>
+                    <option value="12">2 Minutes (12 Scenes x 10s)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>5. Setting & Culture</label>
+                <select id="settingCulture">
+                    <option value="Authentic Japanese City & Kyoto Shrine">Japan (Tokyo / Kyoto)</option>
+                    <option value="Myanmar Traditional Village & Pagoda">Myanmar (မြန်မာ့ရိုးရာ)</option>
+                    <option value="Modern International Metropolis">Modern Cyber City</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>6. Audio Mode (YouTube Create)</label>
+                <select id="audioMode">
+                    <option value="Lip-Sync Character Dialogue">Lip-Sync Dialogue (ဇာတ်ကောင် စကားပြော)</option>
+                    <option value="Voiceover Narration">Voiceover Narration (နောက်ခံ အသံသွင်း)</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="button" class="btn-gen" onclick="generateFlowPrompts()">Generate Production Blueprint</button>
+    </form>
+
+    <div class="output-box" id="outputBox">
+        <div class="output-header">
+            <h3>Generated Production Prompts</h3>
+            <button class="btn-copy" id="copyBtn" onclick="copyResult()">Copy All Prompts</button>
+        </div>
+        <textarea id="outputArea" readonly></textarea>
+    </div>
+</div>
+
+<script>
+function generateFlowPrompts() {
+    const concept = document.getElementById('storyConcept').value.trim() || 'A compelling journey into a hidden mysterious world';
+    const style = document.getElementById('artStyle').value;
+    const ar = document.getElementById('aspectRatio').value;
+    const genre = document.getElementById('genre').value;
+    const scenes = parseInt(document.getElementById('duration').value);
+    const setting = document.getElementById('settingCulture').value;
+    const audio = document.getElementById('audioMode').value;
+
+    let result = `======================================================
+[FLOW AI & YT CREATE MASTER PRODUCTION BLUEPRINT]
+- Concept: ${concept}
+- Style: ${style}
+- Format: ${ar} | Genre: ${genre}
+======================================================
+
+[STAGE 1: MASTER CHARACTER SHEET (Flow AI Face Consistency)]
+Use this prompt in Flow AI Image Generator to create your master character:
+
+A character concept model sheet, multiple angles (front view, 3/4 view, side profile), 3 distinct expressions (neutral, shocked, smiling), neatly aligned, plain solid studio background, ${style}, masterclass lighting ${ar} --no messy background, multiple bodies
+
+[STAGE 2: MASTER LOCATION REFERENCE]
+Master establishing shot of ${setting}, architectural details, dramatic atmospheric lighting, immersive depth of field, ${style} ${ar}
+
+======================================================
+[STAGE 3: SCENE-BY-SCENE FLOW AI & YT CREATE WORKFLOW]
+======================================================\n\n`;
+
+    const motions = [
+        "Slow cinematic push-in (Zoom in), subject maintains steady eye contact, subtle blinking, atmospheric floating dust particles, smooth 60fps",
+        "Subtle sideways tracking shot (Pan right), wind blowing gently through hair and clothes, vibrant cinematic lighting",
+        "Over-the-shoulder medium shot, natural speaking mouth motion, expressive eye movement, high detail depth of field",
+        "Low-angle dynamic tilt up, dramatic lighting shift, high tension atmosphere, continuous fluid motion",
+        "Smooth orbital pan around subject, intense facial expression, glowing particle effects in background",
+        "Dramatic slow-motion pull-back (Zoom out) leading into sudden focus freeze, cinematic climax lighting"
+    ];
+
+    for (let i = 1; i <= scenes; i++) {
+        const mot = motions[(i - 1) % motions.length];
+        result += `--- [SCENE ${i.toString().padStart(2, '0')} / ${scenes.toString().padStart(2, '0')}] (Duration: 10s) ---\n`;
+        result += `▶ 1. Flow AI Image Prompt (Text-to-Image):\n`;
+        result += `Cinematic ${style}, scene depicting ${concept} in ${setting}. High keyframe quality, matching character seed, dynamic composition ${ar}\n\n`;
+        
+        result += `▶ 2. Flow AI Motion Prompt (Image-to-Video):\n`;
+        result += `${mot}\n\n`;
+
+        result += `▶ 3. YouTube Create (Audio & Script):\n`;
+        result += `• Type: [${audio}]\n`;
+        result += `• Dialogue/Voiceover Script (မြန်မာလို ၂၀-၂၅ လုံး အသံသွင်းရန်):\n`;
+        result += `  "ဒီနေရာမှာ ဘာတွေဆက်ဖြစ်မလဲဆိုတာ ဘယ်သူမှ မခန့်မှန်းနိုင်ခဲ့ကြဘူး..."\n`;
+        result += `• BGM & Sound FX Cue: Ambient tension drone, subtle heartbeat bass drop, soft wind SFX.\n\n`;
+    }
+
+    document.getElementById('outputArea').value = result;
+    document.getElementById('outputBox').style.display = 'block';
+    document.getElementById('outputArea').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copyResult() {
+    const area = document.getElementById('outputArea');
+    area.select();
+    navigator.clipboard.writeText(area.value).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.innerText = "Copied!";
+        btn.classList.add('copied');
+        setTimeout(() => {
+            btn.innerText = "Copy All Prompts";
+            btn.classList.remove('copied');
+        }, 2000);
+    });
+}
+</script>
+
+</body>
+</html>
